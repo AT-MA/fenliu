@@ -1,0 +1,76 @@
+name: "拼多多打卡 · Egern版"
+description: "百亿补贴会员打卡。首次使用或登录失效时，在模块设置里打开「获取 CK」，进入打卡页收到成功通知后关回。每天 08:18 自动打卡。"
+author: "TG@ZenMoFiShi / Patato-H，Egern 适配"
+homepage: "https://raw.githubusercontent.com/Patato-H/rules/refs/heads/main/Surge/pdddk.sgmodule"
+
+env_schema:
+  CAPTURE:
+    name: "获取 CK"
+    description: "首次使用或登录失效时打开；收到 CK 获取成功通知后关回。关闭时不读取请求头。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+
+scriptings:
+  - http_request:
+      name: "拼多多-网页"
+      match: "^https://m\\.pinduoduo\\.net/"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "capture"
+        CAPTURE: "false"
+
+  - http_request:
+      name: "拼多多-接口"
+      match: "^https://api\\.pinduoduo\\.com/api/"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "capture"
+        CAPTURE: "false"
+
+  - http_request:
+      name: "拼多多-移动端"
+      match: "^https://mobile\\.yangkeduo\\.com/"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "capture"
+        CAPTURE: "false"
+
+  - schedule:
+      name: "拼多多-每日打卡"
+      cron: "18 8 * * *"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 70
+      update_interval: 86400
+      env:
+        MODE: "schedule"
+
+  - generic:
+      name: "拼多多-手动打卡"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 70
+      update_interval: 86400
+      env:
+        MODE: "manual"
+
+  - generic:
+      name: "拼多多-检查状态"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "status"
+        CAPTURE: "false"
+
+mitm:
+  hostnames:
+    - "m.pinduoduo.net"
+    - "api.pinduoduo.com"
+    - "mobile.yangkeduo.com"
