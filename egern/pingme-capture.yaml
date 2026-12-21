@@ -1,0 +1,29 @@
+name: "PingMe-获取CK"
+description: "只负责获取 PingMe 多账号 CK 和邀请码。成功后停用本模块，日常签到用「PingMe签到任务」模块。"
+author: "TG@ZenMoFiShi，Egern 适配"
+homepage: "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pingme.snippet"
+
+scriptings:
+  - http_request:
+      name: "PingMe-获取CK"
+      match: "^https://api\\.pingmeapp\\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pingme.js"
+      timeout: 10
+      update_interval: 86400
+      body_required: true
+      env:
+        MODE: "capture"
+
+  - http_response:
+      name: "PingMe-获取邀请码"
+      match: "^https://api\\.pingmeapp\\.net/app/getInviteCode"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pingme.js"
+      timeout: 10
+      update_interval: 86400
+      body_required: true
+      env:
+        MODE: "response"
+
+mitm:
+  hostnames:
+    - "api.pingmeapp.net"

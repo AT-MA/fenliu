@@ -1,0 +1,35 @@
+name: "PingMe签到任务"
+description: "只负责每天 08:25 签到和 5 次视频奖励，不拦截请求、不带 MITM。CK 由「PingMe-获取CK」模块写入本机存储。"
+author: "TG@ZenMoFiShi，Egern 适配"
+homepage: "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pingme.snippet"
+
+env_schema:
+  PROXY_POLICY:
+    name: "代理策略名"
+    description: "留空按 Egern 分流规则；需要固定出口时填你的策略组名。接口返回设备/地区限制时会自动改直连并记住。"
+
+scriptings:
+  - schedule:
+      name: "PingMe-每日签到与视频"
+      cron: "25 8 * * *"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pingme.js"
+      timeout: 600
+      update_interval: 86400
+      env:
+        MODE: "schedule"
+
+  - generic:
+      name: "PingMe-手动执行"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pingme.js"
+      timeout: 600
+      update_interval: 86400
+      env:
+        MODE: "manual"
+
+  - generic:
+      name: "PingMe-检查状态"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pingme.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "status"

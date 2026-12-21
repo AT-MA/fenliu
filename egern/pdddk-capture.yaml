@@ -1,0 +1,41 @@
+name: "拼多多-获取CK"
+description: "只负责获取拼多多登录信息和消费券入口参数。成功后停用本模块，日常打卡用「拼多多打卡任务」模块。"
+author: "TG@ZenMoFiShi，Egern 适配"
+homepage: "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet?v=1.2.0"
+
+scriptings:
+  - http_request:
+      name: "拼多多-网页"
+      match: "^https://m\\.pinduoduo\\.net/"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "capture"
+        CAPTURE: "true"
+
+  - http_request:
+      name: "拼多多-接口"
+      match: "^https://api\\.pinduoduo\\.com/api/"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "capture"
+        CAPTURE: "true"
+
+  - http_request:
+      name: "拼多多-移动端"
+      match: "^https://mobile\\.yangkeduo\\.com/"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "capture"
+        CAPTURE: "true"
+
+mitm:
+  hostnames:
+    - "m.pinduoduo.net"
+    - "api.pinduoduo.com"
+    - "mobile.yangkeduo.com"

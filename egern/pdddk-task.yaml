@@ -1,0 +1,31 @@
+name: "拼多多打卡任务"
+description: "只负责每天 08:18 打卡和消费券点亮，不拦截请求、不带 MITM。CK 由「拼多多-获取CK」模块写入本机存储。"
+author: "TG@ZenMoFiShi，Egern 适配"
+homepage: "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet?v=1.2.0"
+
+scriptings:
+  - schedule:
+      name: "拼多多-每日打卡"
+      cron: "18 8 * * *"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 180
+      update_interval: 86400
+      env:
+        MODE: "schedule"
+
+  - generic:
+      name: "拼多多-手动打卡"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 180
+      update_interval: 86400
+      env:
+        MODE: "manual"
+
+  - generic:
+      name: "拼多多-检查状态"
+      script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pdddk.js"
+      timeout: 5
+      update_interval: 86400
+      env:
+        MODE: "status"
+        CAPTURE: ""

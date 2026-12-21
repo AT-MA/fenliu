@@ -7,7 +7,7 @@ const HOST = "https://m.pinduoduo.net";
 const API_BASE = HOST + "/proxy/api/api";
 const PAGE = HOST + "/tandy_vase.html?__rp_name=xbrand_points_landing&_pdd_fs=1&_pdd_tc=ffffff&_pdd_sbs=1&access_from=home&anchor_module=point_sign_module";
 const DEFAULT_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Model/iPhone15,3 phh_ios_version/8.35.0 phh_ios_build/202612071710 pversion/0";
-const LOGIN_HINT = "请在模块设置里打开「获取 CK」，打开拼多多百亿补贴会员打卡页和消费券页各一次；收到成功通知后关回。";
+const LOGIN_HINT = "请启用「拼多多-获取CK」模块（合并版则打开「获取 CK」开关），打开拼多多百亿补贴会员打卡页和消费券页各一次；成功后停用获取模块或关回开关。";
 const LIGHT_INDEX = "/brand-sega/special-sale-coupon/index";
 const LIGHT_START = "/brand-sega/light-up/start_task";
 const LIGHT_END = "/brand-sega/light-up/end_task";
@@ -118,7 +118,7 @@ function parseQuery(url) {
 function capture(ctx) {
   const enabled = String(ctx.env?.CAPTURE || "false").trim().toLowerCase() === "true";
   if (!enabled) {
-    if (shouldNotify(ctx, "capture-off")) log("请求已匹配，但「获取 CK」未开启，未读取登录信息。");
+    if (shouldNotify(ctx, "capture-off")) log("请求已匹配，但获取模块/开关未开启，未读取登录信息。");
     return;
   }
 
@@ -218,9 +218,9 @@ function capture(ctx) {
     return;
   }
   if (state.token && state.token !== oldToken) {
-    notify(ctx, `${oldToken ? "CK 已更新" : "CK 获取成功"}。再打开一次百亿补贴消费券页补入口参数，然后把「获取 CK」关回。`);
+    notify(ctx, `${oldToken ? "CK 已更新" : "CK 获取成功"}。再打开一次百亿补贴消费券页补入口参数，然后停用获取模块或关回开关。`);
   } else if (shouldNotify(ctx, "same")) {
-    notify(ctx, "本机已有相同登录信息。确认消费券页也打开过后，把「获取 CK」关回。");
+    notify(ctx, "本机已有相同登录信息。确认消费券页也打开过后，停用获取模块或关回开关。");
   }
 }
 
@@ -713,9 +713,9 @@ export default async function(ctx) {
   const mode = String(ctx.env?.MODE || (ctx.cron ? "schedule" : "manual")).toLowerCase();
   if (mode === "status") {
     const state = readState(ctx);
-    const captureOn = String(ctx.env?.CAPTURE || "false").trim().toLowerCase() === "true";
+    const captureEnv = String(ctx.env?.CAPTURE || "").trim().toLowerCase();
     const body = [
-      `获取 CK：${captureOn ? "开启" : "关闭"}`,
+      captureEnv ? `获取 CK：${captureEnv === "true" ? "开启" : "关闭"}` : "",
       `本机登录信息：${state.uid && state.token ? "完整" : "不完整"}`,
       `Cookie：${Object.keys(state.cookies || {}).length} 项，ETag：${etagOf(state) ? "有" : "无"}，anti-token：${state.antiToken ? "有" : "无"}`,
       `消费券入口：${state.lightEncrypt ? "已捕获" : (state.bsPageUrl ? "有百亿补贴页，可自动获取" : "未捕获")}`,
