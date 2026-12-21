@@ -1,5 +1,5 @@
 name: "PingMe 签到+视频奖励 · Egern版"
-description: "自动获取 CK，每天 08:25 签到并领取 5 次视频奖励。首次使用打开 PingMe「我的」页，等待余额加载完成。"
+description: "自动获取 CK，每天 08:30 和 20:30 签到并领取 5 次视频奖励。首次使用打开 PingMe「我的」页，等待余额加载完成。"
 author: "TG@ZenMoFiShi，Egern 适配"
 homepage: "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pingme.snippet"
 
@@ -31,7 +31,7 @@ scriptings:
 
   - schedule:
       name: "PingMe-每日签到与视频"
-      cron: "25 8 * * *"
+      cron: "30 8,20 * * *"
       script_url: "https://raw.githubusercontent.com/AT-MA/fenliu/main/egern/pingme.js"
       timeout: 600
       update_interval: 86400
