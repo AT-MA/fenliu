@@ -1,5 +1,5 @@
 // PingMe 每日签到与视频奖励 · Egern 原生版
-// 基于 ZenmoFeiShi/Qx pingme.js（2026-12-17）适配。
+// 基于 ZenmoFeiShi/Qx pingme.js v1.0.1（2026-12-22）适配。
 // 账号参数与请求头只保存在 Egern 本机存储；请求只发往 api.pingmeapp.net。
 function MD5(string) {
   function RotateLeft(lValue, iShiftBits) { return (lValue << iShiftBits) | (lValue >>> (32 - iShiftBits)); }
@@ -387,7 +387,11 @@ async function runTask(ctx) {
     try {
       output.push(await executeAccount(ctx, ids[i], account, store));
     } catch (error) {
-      output.push(`${account.label || ids[i]}\n失败：${errorText(error)}\n请冷启动 App 并重新进入「我的」页更新 CK`);
+      const exit = account.policy === "direct" ? "直连" : (ctx.env?.PROXY_POLICY ? "代理策略 " + ctx.env.PROXY_POLICY : "按分流规则");
+      const reason = error && error.code
+        ? `请求失败（retcode ${error.code}）：${errorText(error)}`
+        : `网络请求失败：${errorText(error)}（检查 Egern 运行状态与节点/策略，非 CK 失效）`;
+      output.push(`${account.label || ids[i]}\n出口：${exit}\n${reason}`);
     }
     if (i + 1 < ids.length) await sleep(3000);
   }
